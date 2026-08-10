@@ -798,7 +798,7 @@ class App(tk.Tk):
         self.ent_cap = ttk.Entry(frm, width=18)
         self.ent_cap.grid(row=0, column=1, sticky="w", padx=8)
         ttk.Button(frm, text="Set to Max", command=self.set_cap_to_max).grid(row=0, column=2, sticky="w", padx=4)
-        ttk.Button(frm, text="Click to apply changes (max 4,294,967,295)", command=self.on_apply_cap).grid(row=0, column=3, sticky="w", padx=4)
+        ttk.Button(frm, text="Click to apply changes (max 124,306,984)", command=self.on_apply_cap).grid(row=0, column=3, sticky="w", padx=4)
 
         self.lbl_cap_status = ttk.Label(root, text="Load slri.csv to edit cap.")
         self.lbl_cap_status.pack(anchor="w", padx=10, pady=(8, 0))
@@ -1923,7 +1923,7 @@ class App(tk.Tk):
     def set_cap_to_max(self):
         """Auto-fill the salary cap entry field with maximum value."""
         self.ent_cap.delete(0, tk.END)
-        self.ent_cap.insert(0, "4294967295")
+        self.ent_cap.insert(0, "124306984")
 
     def on_apply_cap(self):
         if not self.model.salaries:
@@ -1949,8 +1949,8 @@ class App(tk.Tk):
             # Remember original for comparison
             orig_v = v
             
-            # Clamp to allowed range (0–4,294,967,295 = 0xFFFFFFFF)
-            v = max(0, min(4_294_967_295, v))
+            # Clamp to allowed range (0–124,306,984)
+            v = max(0, min(124_306_984, v))
             
             # Update model
             cap_row = self.model.salaries[0]
